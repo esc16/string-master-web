@@ -271,6 +271,84 @@
                 justify-content: center;
             }
         }
+
+        .sm-auth-banner {
+            display: none;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 24px auto;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: #1B1E14;
+            border: 1.5px solid #CCFF00;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            text-align: left;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .sm-auth-banner.is-visible {
+            display: flex;
+        }
+
+        .sm-auth-banner.is-info {
+            background: #211C13;
+            border-color: #FF9800;
+        }
+
+        .sm-auth-banner.is-error {
+            background: #241416;
+            border-color: #FF453A;
+        }
+
+        .sm-auth-banner-icon {
+            font-size: 22px;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .sm-auth-banner-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sm-auth-banner-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #CCFF00;
+            margin-bottom: 4px;
+        }
+
+        .sm-auth-banner.is-info .sm-auth-banner-title {
+            color: #FFB74D;
+        }
+
+        .sm-auth-banner.is-error .sm-auth-banner-title {
+            color: #FF6961;
+        }
+
+        .sm-auth-banner-desc {
+            font-size: 13.5px;
+            color: #E0E0E0;
+            line-height: 1.5;
+        }
+
+        .sm-auth-banner-close {
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .sm-auth-banner-close:hover {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.08);
+        }
     </style>
 </head>
 
@@ -292,6 +370,15 @@
                     <option value="pt">🇵🇹 Português</option>
                 </select>
             </label>
+        </div>
+
+        <div id="sm-auth-banner" class="sm-auth-banner" role="status" aria-live="polite">
+            <div id="sm-auth-banner-icon" class="sm-auth-banner-icon">✅</div>
+            <div class="sm-auth-banner-body">
+                <div id="sm-auth-banner-title" class="sm-auth-banner-title"></div>
+                <div id="sm-auth-banner-desc" class="sm-auth-banner-desc"></div>
+            </div>
+            <button id="sm-auth-banner-close" class="sm-auth-banner-close" type="button" aria-label="Close">&times;</button>
         </div>
 
         <div class="logo">🎾</div>
@@ -920,7 +1007,248 @@
     </script>
     <script src="i18n.js"></script>
     <script>
-        window.initStringMasterI18n(HOME_I18N);
+        (function () {
+            const AUTH_BANNER_I18N = {
+                en: {
+                    email_changed: {
+                        title: 'Email Address Updated!',
+                        desc: 'Your new email has been confirmed. Please log out and sign back in with your new email in the String Master app.'
+                    },
+                    email_change_step1: {
+                        title: 'First Confirmation Accepted',
+                        desc: 'Please also click the confirmation link sent to your other email address to complete the change.'
+                    },
+                    auth_error: {
+                        title: 'Verification Link Expired',
+                        desc: 'This confirmation link is invalid or has expired. Please request a new email change in the String Master app.'
+                    }
+                },
+                ko: {
+                    email_changed: {
+                        title: '이메일 변경이 완료되었습니다!',
+                        desc: '새 이메일 인증이 완료되었습니다. String Master 앱에서 로그아웃 후 새 이메일로 다시 로그인해 주세요.'
+                    },
+                    email_change_step1: {
+                        title: '1차 이메일 확인 완료',
+                        desc: '변경을 완료하려면 다른 쪽 이메일(기존/새 메일함)로 발송된 확인 링크도 클릭해 주세요.'
+                    },
+                    auth_error: {
+                        title: '인증 링크가 만료되었습니다',
+                        desc: '유효하지 않거나 만료된 링크입니다. String Master 앱에서 이메일 변경을 다시 요청해 주세요.'
+                    }
+                },
+                ja: {
+                    email_changed: {
+                        title: 'メールアドレスが変更されました！',
+                        desc: '新しいメールアドレスの確認が完了しました。String Masterアプリから一度ログアウトし、新しいメールアドレスで再ログインしてください。'
+                    },
+                    email_change_step1: {
+                        title: '1つ目の確認が完了しました',
+                        desc: '変更を完了するため、もう一方のメールアドレスに届いた確認リンクもクリックしてください。'
+                    },
+                    auth_error: {
+                        title: '確認リンクの有効期限切れ',
+                        desc: 'このリンクは無効か有効期限が切れています。String Masterアプリから再度メールアドレス変更をリクエストしてください。'
+                    }
+                },
+                es: {
+                    email_changed: {
+                        title: '¡Correo electrónico actualizado!',
+                        desc: 'Tu nuevo correo ha sido confirmado. Cierra sesión e inicia sesión con tu nuevo correo en la app String Master.'
+                    },
+                    email_change_step1: {
+                        title: 'Primera confirmación aceptada',
+                        desc: 'Por favor, haz clic también en el enlace de confirmación enviado a tu otro correo electrónico para completar el cambio.'
+                    },
+                    auth_error: {
+                        title: 'Enlace de verificación expirado',
+                        desc: 'Este enlace no es válido o ha expirado. Solicita un nuevo cambio de correo desde la app String Master.'
+                    }
+                },
+                zh: {
+                    email_changed: {
+                        title: '邮箱地址已更新！',
+                        desc: '您的新邮箱已确认。请在 String Master 应用中退出登录并使用新邮箱重新登录。'
+                    },
+                    email_change_step1: {
+                        title: '已完成第一步确认',
+                        desc: '请同时点击发送到您另一个邮箱的确认链接，以完成邮箱更改。'
+                    },
+                    auth_error: {
+                        title: '验证链接已失效',
+                        desc: '此验证链接无效或已过期。请在 String Master 应用中重新发起邮箱更改请求。'
+                    }
+                },
+                zh_Hant: {
+                    email_changed: {
+                        title: '電子郵件已更新！',
+                        desc: '您的新電子郵件已確認。請在 String Master App 中登出並使用新電子郵件重新登入。'
+                    },
+                    email_change_step1: {
+                        title: '已完成第一步確認',
+                        desc: '請同時點擊寄送至您另一個電子郵件信箱的確認連結，以完成變更。'
+                    },
+                    auth_error: {
+                        title: '驗證連結已過期',
+                        desc: '此驗證連結無效或已過期。請在 String Master App 中重新申請變更電子郵件。'
+                    }
+                },
+                de: {
+                    email_changed: {
+                        title: 'E-Mail-Adresse aktualisiert!',
+                        desc: 'Deine neue E-Mail-Adresse wurde bestätigt. Bitte melde dich in der String Master App ab und mit der neuen E-Mail wieder an.'
+                    },
+                    email_change_step1: {
+                        title: 'Erste Bestätigung abgeschlossen',
+                        desc: 'Bitte klicke auch auf den Bestätigungslink in deinem anderen E-Mail-Postfach, um die Änderung abzuschließen.'
+                    },
+                    auth_error: {
+                        title: 'Bestätigungslink abgelaufen',
+                        desc: 'Dieser Link ist ungültig oder abgelaufen. Bitte fordere die E-Mail-Änderung in der String Master App erneut an.'
+                    }
+                },
+                fr: {
+                    email_changed: {
+                        title: 'Adresse e-mail mise à jour !',
+                        desc: 'Votre nouvel e-mail est confirmé. Veuillez vous déconnecter puis vous reconnecter avec votre nouvel e-mail dans l’app String Master.'
+                    },
+                    email_change_step1: {
+                        title: 'Première confirmation validée',
+                        desc: 'Veuillez également cliquer sur le lien de confirmation envoyé à votre autre adresse e-mail pour finaliser le changement.'
+                    },
+                    auth_error: {
+                        title: 'Lien de vérification expiré',
+                        desc: 'Ce lien est invalide ou expiré. Veuillez demander un nouveau changement d’e-mail depuis l’app String Master.'
+                    }
+                },
+                it: {
+                    email_changed: {
+                        title: 'Indirizzo email aggiornato!',
+                        desc: 'La tua nuova email è stata confermata. Esci dall’app String Master e accedi di nuovo con la nuova email.'
+                    },
+                    email_change_step1: {
+                        title: 'Prima conferma completata',
+                        desc: 'Fai clic anche sul link di conferma inviato al tuo altro indirizzo email per completare la modifica.'
+                    },
+                    auth_error: {
+                        title: 'Link di verifica scaduto',
+                        desc: 'Questo link non è valido o è scaduto. Richiedi una nuova modifica email dall’app String Master.'
+                    }
+                },
+                pt: {
+                    email_changed: {
+                        title: 'Endereço de e-mail atualizado!',
+                        desc: 'Seu novo e-mail foi confirmado. Faça logout no app String Master e entre novamente usando seu novo e-mail.'
+                    },
+                    email_change_step1: {
+                        title: 'Primeira confirmação concluída',
+                        desc: 'Clique também no link de confirmação enviado ao seu outro endereço de e-mail para concluir a alteração.'
+                    },
+                    auth_error: {
+                        title: 'Link de verificação expirado',
+                        desc: 'Este link é inválido ou expirou. Solicite uma nova alteração de e-mail no app String Master.'
+                    }
+                }
+            };
+
+            function parseAuthRedirectState() {
+                const searchParams = new URLSearchParams(window.location.search);
+                const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+                const hashParams = new URLSearchParams(rawHash);
+
+                const getParam = (name) => searchParams.get(name) || hashParams.get(name) || '';
+
+                const error = getParam('error') || getParam('error_code');
+                const message = getParam('message');
+                const type = getParam('type');
+                const code = getParam('code');
+                const accessToken = getParam('access_token');
+                const emailChangedFlag = getParam('email_changed');
+
+                let state = null;
+                let customMessage = '';
+
+                if (error) {
+                    state = { kind: 'auth_error', style: 'is-error', icon: '⚠️' };
+                } else if (message) {
+                    const lowerMsg = message.toLowerCase();
+                    if (lowerMsg.includes('other email') || lowerMsg.includes('proceed to confirm')) {
+                        state = { kind: 'email_change_step1', style: 'is-info', icon: '📩' };
+                    } else {
+                        state = { kind: 'email_change_step1', style: 'is-info', icon: '📩' };
+                        customMessage = message;
+                    }
+                } else if (
+                    type === 'email_change' ||
+                    emailChangedFlag === '1' ||
+                    Boolean(code) ||
+                    (Boolean(accessToken) && type !== 'recovery')
+                ) {
+                    state = { kind: 'email_changed', style: 'is-success', icon: '✅' };
+                }
+
+                if (state) {
+                    try {
+                        const cleanUrl = new URL(window.location.href);
+                        [
+                            'code',
+                            'type',
+                            'message',
+                            'error',
+                            'error_code',
+                            'error_description',
+                            'access_token',
+                            'refresh_token',
+                            'expires_in',
+                            'expires_at',
+                            'token_type',
+                            'email_changed'
+                        ].forEach((k) => cleanUrl.searchParams.delete(k));
+                        cleanUrl.hash = '';
+                        window.history.replaceState({}, '', cleanUrl.toString());
+                    } catch (_) {}
+                }
+
+                return { state, customMessage };
+            }
+
+            const detected = parseAuthRedirectState();
+            let currentLangCode = 'en';
+
+            function renderAuthBanner(langCode) {
+                currentLangCode = langCode || currentLangCode;
+                if (!detected.state) return;
+
+                const bannerEl = document.getElementById('sm-auth-banner');
+                const iconEl = document.getElementById('sm-auth-banner-icon');
+                const titleEl = document.getElementById('sm-auth-banner-title');
+                const descEl = document.getElementById('sm-auth-banner-desc');
+                if (!bannerEl || !iconEl || !titleEl || !descEl) return;
+
+                const langDict = AUTH_BANNER_I18N[currentLangCode] || AUTH_BANNER_I18N.en;
+                const copy = langDict[detected.state.kind] || AUTH_BANNER_I18N.en[detected.state.kind];
+
+                bannerEl.classList.remove('is-success', 'is-info', 'is-error');
+                bannerEl.classList.add('is-visible', detected.state.style);
+                iconEl.textContent = detected.state.icon;
+                titleEl.textContent = copy.title;
+                descEl.textContent = detected.customMessage || copy.desc;
+            }
+
+            const closeBtn = document.getElementById('sm-auth-banner-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function () {
+                    const bannerEl = document.getElementById('sm-auth-banner');
+                    if (bannerEl) bannerEl.classList.remove('is-visible');
+                });
+            }
+
+            window.initStringMasterI18n(HOME_I18N, {
+                onChange: function (code) {
+                    renderAuthBanner(code);
+                }
+            });
+        })();
     </script>
 </body>
 
